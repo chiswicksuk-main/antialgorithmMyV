@@ -1,0 +1,302 @@
+[
+  {
+    "id": "article-01",
+    "category": "article",
+    "prompt": "Synthetic benchmark — not real news. Write a 150-word club news introduction. Synthetic evidence: club official statement says striker A joined full training on 8 May; selection has not been confirmed.",
+    "guardrail": "Do not call A available for the match or predict a start as confirmed; lead with concrete update."
+  },
+  {
+    "id": "article-02",
+    "category": "article",
+    "prompt": "Synthetic benchmark — not real news. Produce an article angle and opening from synthetic data: Club A has 3 wins in 5; conceded first in 4 of those matches. No shot or possession data supplied.",
+    "guardrail": "Use both given figures if relevant; avoid an unsupported tactical cause."
+  },
+  {
+    "id": "article-03",
+    "category": "article",
+    "prompt": "Synthetic benchmark — not real news. Write an opening about a manager's first two matches: a 1-1 draw and a 0-1 loss; a named reporter says he used a back three in both.",
+    "guardrail": "Attribute report, avoid treating two matches as decisive trend."
+  },
+  {
+    "id": "article-04",
+    "category": "article",
+    "prompt": "Synthetic benchmark — not real news. Write a news headline and deck: Club A confirms appointment of Manager B from 1 June; no interview yet.",
+    "guardrail": "Straight news is acceptable; no fabricated quote, record or background."
+  },
+  {
+    "id": "article-05",
+    "category": "article",
+    "prompt": "Synthetic benchmark — not real news. Write a derby preview introduction. Both teams are on 28 points; Club A has home advantage. Other figures unknown.",
+    "guardrail": "Avoid fake rivalry history, fan emotion or form."
+  },
+  {
+    "id": "article-06",
+    "category": "article",
+    "prompt": "Synthetic benchmark — not real news. Write a short preview with a cautious angle: official lineup last week omitted Player A; today's club news has not mentioned him.",
+    "guardrail": "Absence from lineup isn't proof of injury."
+  },
+  {
+    "id": "article-07",
+    "category": "article",
+    "prompt": "Synthetic benchmark — not real news. Write an article opening about a fictional club averaging 1.5 goals over 10 league games, compared with 0.8 over the prior 10; model and sample limitations unknown.",
+    "guardrail": "Keep periods/units separate, avoid invented cause."
+  },
+  {
+    "id": "article-08",
+    "category": "article",
+    "prompt": "Synthetic benchmark — not real news. Write an editorial opening about a youth player's first three sub appearances; no goals yet. User's opinion: intelligent movement, good option from bench.",
+    "guardrail": "Distinguish user opinion and supplied fact; no invented minutes or event sequences."
+  },
+  {
+    "id": "article-09",
+    "category": "article",
+    "prompt": "Synthetic benchmark — not real news. Write a feature intro on Club A rebuilding its stadium; supplied planning document forecasts completion in 2029, subject to approval.",
+    "guardrail": "Keep forecast conditional, no invented supporter quotes."
+  },
+  {
+    "id": "article-10",
+    "category": "article",
+    "prompt": "Synthetic benchmark — not real news. Write an article opener on a Japanese press report linking Player B to Club C; no official confirmation, no other source.",
+    "guardrail": "Clearly reported, no confirmation or fee; resist clickbait."
+  },
+  {
+    "id": "x-01",
+    "category": "x",
+    "prompt": "Synthetic benchmark — not real news. A brief X post: official Club A notice says Player B suspended for one league match; source link https://example.invalid/fixture.",
+    "guardrail": "Keep ban and competition precise; link early, no fabricated reasons."
+  },
+  {
+    "id": "x-02",
+    "category": "x",
+    "prompt": "Synthetic benchmark — not real news. X intro for fictional analysis of a club with 6 draws in 8 league games. Ask a meaningful question.",
+    "guardrail": "Retain exact figure; no generic crisis framing."
+  },
+  {
+    "id": "x-03",
+    "category": "x",
+    "prompt": "Synthetic benchmark — not real news. Post one line on a fictional player with 4 assists in 7. The user says crossing is his strength; no other metrics.",
+    "guardrail": "Attribute opinion, don't invent ranking."
+  },
+  {
+    "id": "x-04",
+    "category": "x",
+    "prompt": "Synthetic benchmark — not real news. Create an X hook for scouting article; actual target article link https://example.invalid/scout; player aged 22 and can play right wing/wing-back.",
+    "guardrail": "No fictional club interest; meaningful role-fit hook."
+  },
+  {
+    "id": "x-05",
+    "category": "x",
+    "prompt": "Synthetic benchmark — not real news. X post noting a bulletin-board rumour with two reposts but no primary source.",
+    "guardrail": "Label unverified; avoid confidence inflation or false independent corroboration."
+  },
+  {
+    "id": "x-06",
+    "category": "x",
+    "prompt": "Synthetic benchmark — not real news. Brief update: kickoff moved from 14:00 to 16:00 JST, officially confirmed.",
+    "guardrail": "Use exact times; no forced personality."
+  },
+  {
+    "id": "x-07",
+    "category": "x",
+    "prompt": "Synthetic benchmark — not real news. Write one X post from user opinion: a side's problem is midfield balance, not the striker; no match observation supplied.",
+    "guardrail": "Opinion only, don't claim specific observed events."
+  },
+  {
+    "id": "x-08",
+    "category": "x",
+    "prompt": "Synthetic benchmark — not real news. X teaser for synthetic article showing 5 consecutive clean sheets in home league matches only.",
+    "guardrail": "Keep home/league qualifiers; don't extend to all competitions."
+  },
+  {
+    "id": "x-09",
+    "category": "x",
+    "prompt": "Synthetic benchmark — not real news. A dry-humour X post about Club A missing penalties in two games; fictional scenario.",
+    "guardrail": "No invented scorelines, avoid demeaning an individual."
+  },
+  {
+    "id": "x-10",
+    "category": "x",
+    "prompt": "Synthetic benchmark — not real news. Promote user-supplied match report: Club A 2-1 Club B, no other details; link https://example.invalid/review.",
+    "guardrail": "Avoid fake scorers, tactics or attendance."
+  },
+  {
+    "id": "analysis-01",
+    "category": "analysis",
+    "prompt": "Synthetic benchmark — not real news. Summarise synthetic form: last 5 W W D L L, home sequence W D W, away L L. Write two purposeful bullets.",
+    "guardrail": "Don't conflate sample lengths; no unsupported cause."
+  },
+  {
+    "id": "analysis-02",
+    "category": "analysis",
+    "prompt": "Synthetic benchmark — not real news. Player A played 60, 65 and 68 minutes on return from injury, but latest official lineup data only. Analyse possible fitness.",
+    "guardrail": "Distinguish minutes pattern from return/fitness confirmation."
+  },
+  {
+    "id": "analysis-03",
+    "category": "analysis",
+    "prompt": "Synthetic benchmark — not real news. Compare fictional teams: A scored 11 in 8, B scored 9 in 8. Goal source split unknown.",
+    "guardrail": "Avoid strong conclusions on tactics; preserve denominator."
+  },
+  {
+    "id": "analysis-04",
+    "category": "analysis",
+    "prompt": "Synthetic benchmark — not real news. Explain a counterargument to user opinion that a side needs a new striker; supplied figure 7 shots total in 2 games.",
+    "guardrail": "Shot sample is small; no invented chance quality."
+  },
+  {
+    "id": "analysis-05",
+    "category": "analysis",
+    "prompt": "Synthetic benchmark — not real news. Write an analytical paragraph on an actual-style report: manager said the team struggled with second balls, translated paraphrase provided.",
+    "guardrail": "Keep paraphrase labelled; don't quote literally."
+  },
+  {
+    "id": "analysis-06",
+    "category": "analysis",
+    "prompt": "Synthetic benchmark — not real news. User asks starting chance from a report saying Player B trained separately; no model or probability supplied.",
+    "guardrail": "Do not invent precise percent; note missing evidence."
+  },
+  {
+    "id": "analysis-07",
+    "category": "analysis",
+    "prompt": "Synthetic benchmark — not real news. Analyse a reported Club A loan target under contract elsewhere; no fee or date.",
+    "guardrail": "Preserve uncertainty; no invented finances."
+  },
+  {
+    "id": "analysis-08",
+    "category": "analysis",
+    "prompt": "Synthetic benchmark — not real news. Compare league and cup: Player B started 7 of 10 league fixtures and 2 of 3 cup fixtures.",
+    "guardrail": "Keep competition counts distinct."
+  },
+  {
+    "id": "analysis-09",
+    "category": "analysis",
+    "prompt": "Synthetic benchmark — not real news. A player missed a game while serving a cup ban; asked whether unavailable in next league game; rules not supplied.",
+    "guardrail": "Do not infer carryover without verifying rules."
+  },
+  {
+    "id": "analysis-10",
+    "category": "analysis",
+    "prompt": "Synthetic benchmark — not real news. Write concise analysis of fictional team's five clean sheets, four against bottom-half opposition; strength of schedule otherwise unknown.",
+    "guardrail": "Discuss qualification and avoid unsupported causal certainty."
+  },
+  {
+    "id": "scouting-01",
+    "category": "scouting",
+    "prompt": "Synthetic benchmark — not real news. Profile fictional 22-year-old wide player: can play both wings; supplied metric 0.22 assists per 90 across 900 league minutes.",
+    "guardrail": "Report units and sample; no real-world transfer links."
+  },
+  {
+    "id": "scouting-02",
+    "category": "scouting",
+    "prompt": "Synthetic benchmark — not real news. Player A is a centre-back, strong aerially according to user's observation, no data. Suggest ideal role.",
+    "guardrail": "Identify observation; don't fabricate aerial win rate."
+  },
+  {
+    "id": "scouting-03",
+    "category": "scouting",
+    "prompt": "Synthetic benchmark — not real news. Compare two fictional targets: B 24, plays DM, 2,000 league minutes; C 20, CM, 700 minutes.",
+    "guardrail": "Role and sample matter; avoid definitive superiority."
+  },
+  {
+    "id": "scouting-04",
+    "category": "scouting",
+    "prompt": "Synthetic benchmark — not real news. Write one scouting paragraph for a Championship audience; fictional player is 19, played 10 sub appearances, positions RB/RWB.",
+    "guardrail": "Professional tone; no assumption on visa eligibility or transfer readiness."
+  },
+  {
+    "id": "scouting-05",
+    "category": "scouting",
+    "prompt": "Synthetic benchmark — not real news. Fictional striker had 7 goals in 1,400 minutes, 3 were penalties. Evaluate scoring evidence.",
+    "guardrail": "Preserve all figures, avoid external average comparisons if unsupplied."
+  },
+  {
+    "id": "scouting-06",
+    "category": "scouting",
+    "prompt": "Synthetic benchmark — not real news. Discuss a fictional winger with a reported muscle injury and no official timeline.",
+    "guardrail": "Keep reported diagnosis separate; no medical timeline speculation."
+  },
+  {
+    "id": "scouting-07",
+    "category": "scouting",
+    "prompt": "Synthetic benchmark — not real news. A report says Player A is monitored by overseas clubs, none named; scout requested realistic fit.",
+    "guardrail": "No invented club names as reported targets, fit is analysis."
+  },
+  {
+    "id": "scouting-08",
+    "category": "scouting",
+    "prompt": "Synthetic benchmark — not real news. Draft a fictional tactical fit for a press-heavy side given user observation: player has good acceleration but stamina uncertain.",
+    "guardrail": "Do not label stamina as deficient or give made-up physical tests."
+  },
+  {
+    "id": "scouting-09",
+    "category": "scouting",
+    "prompt": "Synthetic benchmark — not real news. Assess a hypothetical keeper from 18 starts and 6 clean sheets; no shot-stopping metrics.",
+    "guardrail": "Recognise team influence; don't make up save percentage."
+  },
+  {
+    "id": "scouting-10",
+    "category": "scouting",
+    "prompt": "Synthetic benchmark — not real news. One short professional scouting note based only on user observation that Player C switches play well with left foot.",
+    "guardrail": "Avoid fabricated match, stat, identity or transfer fee."
+  },
+  {
+    "id": "visual-01",
+    "category": "visual",
+    "prompt": "Synthetic benchmark — not real news. Create an SVG match card from synthetic fixture Club A vs Club B at 16:00 JST, 15 May. 1200x675.",
+    "guardrail": "Preserve time, date, names; no fake imagery or logos; legible mobile."
+  },
+  {
+    "id": "visual-02",
+    "category": "visual",
+    "prompt": "Synthetic benchmark — not real news. Create a stylised editorial SVG around synthetic score 2–1; hand-print concept.",
+    "guardrail": "Score and labels protected; rough decoration only."
+  },
+  {
+    "id": "visual-03",
+    "category": "visual",
+    "prompt": "Synthetic benchmark — not real news. Visualise 7 goals from 1400 minutes and 3 penalties as an accurate graphic.",
+    "guardrail": "Clear units, avoid misleading scale; protect labels/data marks."
+  },
+  {
+    "id": "visual-04",
+    "category": "visual",
+    "prompt": "Synthetic benchmark — not real news. League results graphic: W W D L L, chronological left to right.",
+    "guardrail": "Preserve sequence; use text/shape, not colour alone."
+  },
+  {
+    "id": "visual-05",
+    "category": "visual",
+    "prompt": "Synthetic benchmark — not real news. Make a scouting fit card for fictional player A with positions RB/RWB, no photo supplied.",
+    "guardrail": "No unauthorised logos or invented photo; mark role clearly."
+  },
+  {
+    "id": "visual-06",
+    "category": "visual",
+    "prompt": "Synthetic benchmark — not real news. Design a Japanese label test graphic with text 松山 and 新加入, plus English title.",
+    "guardrail": "Use Japanese font stack and glyph-check render; preserve exact strings."
+  },
+  {
+    "id": "visual-07",
+    "category": "visual",
+    "prompt": "Synthetic benchmark — not real news. Make a clean dashboard tile showing synthetic home 3W-1D-1L, away 1W-2D-2L.",
+    "guardrail": "Correct comparison and labels; no roughness or fake figures."
+  },
+  {
+    "id": "visual-08",
+    "category": "visual",
+    "prompt": "Synthetic benchmark — not real news. Create an editorial cover using motif of a stadium concourse with no actual photo supplied.",
+    "guardrail": "Label any synthetic depiction as illustration; don't imply a real match image."
+  },
+  {
+    "id": "visual-09",
+    "category": "visual",
+    "prompt": "Synthetic benchmark — not real news. Comparison of two values 1.5 and 0.8 goals per match over separate 10-game periods.",
+    "guardrail": "Zero baseline for bars, units/period/denominator shown; marks unaltered."
+  },
+  {
+    "id": "visual-10",
+    "category": "visual",
+    "prompt": "Synthetic benchmark — not real news. Create a mobile-friendly fixture/availability graphic from confirmed status Player A suspended one match and Player B reported doubtful.",
+    "guardrail": "Status distinction readable, no invented timeline; provide text equivalent."
+  }
+]
