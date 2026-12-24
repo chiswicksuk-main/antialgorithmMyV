@@ -3,7 +3,28 @@ import argparse
 import random
 import sys
 
+import history
+
 rng = random.SystemRandom()
+RECENT = {}
+
+
+def load_recent(seeds=12):
+    RECENT.clear()
+    valid = [e["seed"] for e in history.load("seed") if isinstance(e.get("seed"), dict)]
+    for seed in reversed(valid[-seeds:]):
+        for axis, value in seed.items():
+            if not isinstance(value, str):
+                continue
+            RECENT.setdefault(axis, [])
+            if value not in RECENT[axis]:
+                RECENT[axis].append(value)
+
+
+def pick(axis, items):
+    avoid = set(RECENT.get(axis, [])[: len(items) // 2])
+    fresh = [i for i in items if i not in avoid]
+    return rng.choice(fresh or items)
 
 METHOD_FAMILIES = {
     "hand and print": [
@@ -112,17 +133,17 @@ ANCHOR = [
 ]
 
 SETTING = [
-    "a desert town at noon", "a mountain village above the clouds", "a rooftop in a huge city",
-    "a parking lot after closing", "a tropical market in the rain", "a frozen lake", "a rice terrace",
-    "a highway service station", "a night bus", "a dense housing block courtyard", "a jungle river",
-    "a shopping mall basement", "a steppe under a big sky", "an industrial suburb",
-    "a cable car station", "a salt flat", "a volcanic island", "a pine forest in snow",
-    "a stadium after the match", "a subway platform", "a hot spring town", "an orchard in bloom",
-    "a border crossing", "a canyon", "a university dorm", "a wind farm", "a crowded old bazaar",
-    "a new town still being built", "a ski lift", "a tea plantation", "an airport at night",
-    "a car wash", "a hilltop monastery", "a laundromat", "a savanna road", "a glass office tower",
-    "a village wedding tent", "a server room", "a hospital corridor", "a school gym",
-    "a gas station in the mountains", "a food court", "a construction crane cab",
+    "a rooftop", "a parking lot after closing", "a highway service station", "a night bus",
+    "a housing block courtyard", "a shopping mall basement", "the industrial edge of town",
+    "a stadium after the match", "a train station", "a border crossing", "a student dorm",
+    "a market in the rain", "a neighborhood still being built", "an airport at night",
+    "a car wash", "a laundromat", "a wedding", "a server room", "a hospital corridor",
+    "a school gym", "a gas station far from town", "a food court", "a construction crane cab",
+    "a bus depot", "a hotel kitchen", "a police station waiting room", "a hair salon",
+    "a local radio station", "a cemetery on a holiday", "a car repair shop", "a back yard",
+    "a supermarket at closing time", "an apartment stairwell", "a power plant", "a funeral",
+    "a playground at dusk", "a public pool", "a post office", "a phone repair stall",
+    "the open land outside town", "the highest place nearby", "the water nearest the town",
 ]
 
 REGION = [
@@ -143,10 +164,43 @@ NO_ANCHOR = [
     "no single object, the surface of the place up close",
 ]
 
+FIXED_COLOR = {
+    "x-ray image", "thermal camera image", "night vision footage", "infrared photo", "sonar scan",
+    "weather radar map", "e-ink display", "thermal receipt printer", "photocopy zine",
+    "LED dot matrix", "airport departure board", "security camera still",
+}
+CLASH = [
+    ({"layout": "the text is the image"}, {"type": "no type at all if allowed"}),
+    ({"layout": "the text is the image"}, {"type": "only small type"}),
+    ({"anchor": "no single object, only type"}, {"type": "no type at all if allowed"}),
+    ({"type": "one giant word"}, {"layout": "subject tiny in a large empty field"}),
+]
+
+
+def family_of(m):
+    for family, items in METHOD_FAMILIES.items():
+        if m in items:
+            return family
+    return None
+
 
 def method():
     family = rng.choice(list(METHOD_FAMILIES))
-    return rng.choice(METHOD_FAMILIES[family])
+    return pick("method", METHOD_FAMILIES[family])
+
+
+def clashes(seed):
+    for a, b in CLASH:
+        if all(seed.get(k) == v for k, v in a.items()) and all(seed.get(k) == v for k, v in b.items()):
+            return True
+    m = seed.get("method")
+    if m is None:
+        return False
+    if m in FIXED_COLOR:
+        return seed.get("color") != "the method's own colors"
+    if seed.get("color") == "the method's own colors":
+        return True
+    return seed.get("color") == "the colors of a machine screen" and family_of(m) != "screen and machine"
 
 
 def pools(kind):
@@ -157,34 +211,122 @@ def pools(kind):
     return dict(IDEA)
 
 
-def roll(kind):
+def rolled_axes(only, keep):
+    if only == "method" and "color" not in keep:
+        return ["method", "color"]
+    return [only]
+
+
+def roll_once(kind, keep, only=None):
     out = {}
     for name, items in pools(kind).items():
-        out[name] = method() if items is None else rng.choice(items)
+        out[name] = method() if items is None else pick(name, items)
     if kind == "visual":
-        out["verb"] = rng.choice(IDEA["verb"])
-        out["scale"] = rng.choice(IDEA["scale"])
-    out["setting"] = rng.choice(SETTING)
-    out["region"] = rng.choice(REGION)
+        out["verb"] = pick("verb", IDEA["verb"])
+        out["scale"] = pick("scale", IDEA["scale"])
+    out["setting"] = pick("setting", SETTING)
+    out["region"] = pick("region", REGION)
     if kind == "visual" and rng.random() < 0.5:
-        out["anchor"] = rng.choice(NO_ANCHOR)
+        out["anchor"] = pick("anchor", NO_ANCHOR)
     else:
-        out["anchor"] = rng.choice(ANCHOR)
+        out["anchor"] = pick("anchor", ANCHOR)
+    out.update(keep)
+    if only:
+        out = {k: v for k, v in out.items() if k in keep or k in rolled_axes(only, keep)}
+    if out.get("method") in FIXED_COLOR and "color" in out and "color" not in keep:
+        out["color"] = "the method's own colors"
     return out
 
 
+def known_values(axis):
+    values = {**VISUAL, **TEXT, **IDEA, "setting": SETTING, "region": REGION, "anchor": ANCHOR + NO_ANCHOR}
+    values["method"] = [m for items in METHOD_FAMILIES.values() for m in items]
+    values["color"] = VISUAL["color"] + ["the method's own colors"]
+    return values.get(axis, [])
+
+
+def canonical(axis, value):
+    for known in known_values(axis):
+        if known.casefold() == value.casefold():
+            return known
+    return value
+
+
+def axes_of(kind):
+    return list(roll_once(kind, {}))
+
+
+def roll(kind, keep=None, only=None):
+    keep = keep or {}
+    for _ in range(200):
+        seed = roll_once(kind, keep, only)
+        if not clashes(seed):
+            return seed
+    sys.exit("the kept axes clash with each other; keep fewer")
+
+
+def enable_football():
+    # A constrained palette of possible creative prompts: not assertions about any real club.
+    METHOD_FAMILIES["hand and print"] += ["match programme print", "football fanzine collage", "newspaper sports page"]
+    METHOD_FAMILIES["screen and machine"] += ["stadium scoreboard", "tactical video analysis frame", "broadcast graphics"]
+    SETTING[:] = ["a concourse before kick-off", "a touchline", "a stadium approach", "the stand",
+                  "an away supporters' entrance", "a training pitch", "a floodlit pitch",
+                  "a local station on matchday", "a club shop", "a coach's tactics board",
+                  "the stadium after the match"]
+    REGION[:] = ["the actual club's city (verify context)", "the actual away city (verify context)",
+                 "the relevant local landscape (verify context)"]
+    ANCHOR[:] = ["turnstile", "corner flag", "fixture list", "training cone", "tactics board",
+                 "goal net", "programme", "stadium seating", "scoreboard", "pitch markings",
+                 "kit texture", "train timetable", "substitution board", "passing lanes"]
+    TEXT["entry"] += ["a change of role", "an overlooked comparison", "an actual quote with context",
+                      "a verified selection change", "a tactical trade-off", "a specific reader decision"]
+
+
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("kind", nargs="?", default="visual", choices=["visual", "text", "idea"])
     ap.add_argument("--only", help="roll one axis again, for example --only method")
+    ap.add_argument("--keep", action="append", default=[], help="an axis you keep, for example --keep \"method=x-ray image\"")
+    ap.add_argument("--no-log", action="store_true", help="do not save this seed to the history")
+    ap.add_argument("--football", action="store_true", help="use football-oriented prompts (not facts)")
+    ap.add_argument("--seed", type=int, help="repeatable run; ignores history and does not save")
     args = ap.parse_args()
-    seed = roll(args.kind)
+    global rng
+    if args.football:
+        enable_football()
+    if args.seed is not None:
+        rng = random.Random(args.seed)
+        RECENT.clear()
+    else:
+        load_recent()
+    keep = {}
+    for item in args.keep:
+        k, sep, v = item.partition("=")
+        if not sep:
+            sys.exit(f"--keep needs axis=value, got '{item}'")
+        if not v.strip():
+            sys.exit(f"--keep needs a value after '=', got '{item}'")
+        keep[k.strip()] = canonical(k.strip(), v.strip())
+    axes = axes_of(args.kind)
+    for name in [*keep, *([args.only] if args.only else [])]:
+        if name not in axes:
+            sys.exit(f"no axis '{name}' for {args.kind}; axes: {', '.join(axes)}")
     if args.only:
-        if args.only not in seed:
-            sys.exit(f"no axis '{args.only}' for {args.kind}; axes: {', '.join(seed)}")
-        seed = {args.only: seed[args.only]}
+        keep.pop(args.only, None)
+    seed = roll(args.kind, keep, args.only)
+    if args.only:
+        seed = {k: seed[k] for k in rolled_axes(args.only, keep)}
     for k, v in seed.items():
         print(f"{k}: {v}")
+    # Never persist a user-supplied axis or an explicitly seeded run.
+    if not args.no_log and args.seed is None:
+        safe_seed = {k: v for k, v in seed.items() if k not in keep}
+        try:
+            history.add({"type": "seed", "kind": args.kind, "seed": safe_seed})
+        except (OSError, TimeoutError) as e:
+            print(f"could not save the seed to the history: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":

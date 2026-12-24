@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+history.jsonl
+history.jsonl.lock
+history.jsonl.*.tmp
+*_check/
+evals/runs/
+evals/scores.csv
+.DS_Store
